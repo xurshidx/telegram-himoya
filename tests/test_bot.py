@@ -207,3 +207,12 @@ async def test_proof_is_live_and_honest(e):
     assert "getBusinessConnection" in names(c) and "✅ Xabarlarni o'chirish: bor" in t and "🚫 Sizning nomingizdan yozish: yo'q" in t
     assert "raqamlari: 1 ta" in t and "o'qiy oladi" in t and "⚠️" not in t
     e.s.extra = True; assert "Ortiqcha" in sent(await e.press("p"))
+
+async def test_admin_question_is_clear(e):
+    b = [x for x in buttons(await e.direct("https://evil-site.top/x")) if x.startswith("r:")][0]
+    c = await e.press(b); assert "1 kishi" in sent(c) and "evil-site[.]top" in sent(c) and "hamma</b> sahifalari" in sent(c)
+    no = [x for x in buttons(c) if x.startswith("n:")][0]
+    r = await e.press(no, who=ADMIN)
+    assert "Rad etildi" in [x for x in r if x.__api_method__ == "editMessageText"][0].text and not e.store.is_blocked("evil-site.top")
+    b = [x for x in buttons(await e.direct("https://encurtador.net/abc")) if x.startswith("r:")][0]
+    assert "bitta havola" in sent(await e.press(b))

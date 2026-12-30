@@ -127,5 +127,16 @@ VERDICT = {
     "suspect": "🟡 <b>SHUBHALI.</b> Yuborgan odamga telefon qilib so'ramaguncha ochmang.",
     "clear": "🟢 <b>Xavf belgisi topilmadi.</b>\nBu to'liq kafolat emas: kod yoki parol so'rasa, bermang.",
 }
+ADMIN_ASK = """🚫 <b>{votes} kishi bu havolani xavfli dedi:</b>
+<code>{key}</code>
+
+<b>Bloklash:</b> bot uni hamma foydalanuvchida o'chiradi. {scope}
+<b>Rad etish:</b> havola yaxshi, bloklanmaydi.
+
+Bilmasangiz, hech narsa bosmang va havolani ochmang."""
+SCOPE_SITE = "Bu saytning <b>hamma</b> sahifalari bloklanadi."
+SCOPE_LINK = "Faqat shu bitta havola bloklanadi."
+ADMIN_BLOCKED = "✅ <b>Bloklandi.</b> Endi hammada o'chiriladi:\n<code>{key}</code>"
+ADMIN_REJECTED = "↩️ <b>Rad etildi.</b> Bloklanmadi:\n<code>{key}</code>"
 UNSUPPORTED = "Bu xabarda tekshiradigan matn, havola yoki fayl topilmadi. Shubhali xabarni forward qiling."
 ERROR_DELETE = "❗️ Xabarni o'chira olmadim. Uni o'zingiz o'chiring va ochmang."

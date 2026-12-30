@@ -334,11 +334,23 @@ class Himoya:
         elif kind in ("b", "n") and arg.isdigit() and self.admin and q.from_user.id == self.admin:
             key = self.store.resolve(int(arg), kind == "b")
             note = ("Bloklandi" if kind == "b" else "Rad etildi") if key else "Topilmadi"
-            await self.strip(q)
+            if key:
+                await self.show_result(q, (T.ADMIN_BLOCKED if kind == "b" else T.ADMIN_REJECTED).format(key=self.defang(key)))
         try:
             await q.answer(note)
         except TelegramAPIError:
             pass  # tugma eskirgan
+
+    @staticmethod
+    def defang(key: str) -> str:
+        return escape(key[:500].replace(".", "[.]"))
+
+    async def show_result(self, q: CallbackQuery, text: str) -> None:
+        """Savol o'rniga natijani yozadi, tugmalar yo'qoladi."""
+        try:
+            await self.bot.edit_message_text(text, chat_id=q.message.chat.id, message_id=q.message.message_id)
+        except (TelegramAPIError, AttributeError):
+            pass
 
     async def strip(self, q: CallbackQuery) -> None:
         try:
@@ -368,9 +380,9 @@ class Himoya:
             return "Bugungi chegara tugadi, ertaga davom eting."
         rid, votes, fresh = res
         if fresh and votes in (1, 5, 20) and self.admin:
-            shown = escape(key[:500].replace(".", "[.]"))
-            await self.send(self.admin, f"🚫 Shikoyat ({votes} kishi)\n<code>{shown}</code>\nHammada bloklansinmi?",
-                            keyboard([("Bloklash", f"b:{rid}"), ("Rad etish", f"n:{rid}")]))
+            await self.send(self.admin, T.ADMIN_ASK.format(
+                votes=votes, key=self.defang(key), scope=T.SCOPE_LINK if "/" in key else T.SCOPE_SITE),
+                keyboard([("🚫 Bloklash", f"b:{rid}"), ("↩️ Rad etish", f"n:{rid}")]))
         return "Rahmat! Havola tekshiruvga yuborildi."
 
     async def button_setting(self, q: CallbackQuery, arg: str) -> str:

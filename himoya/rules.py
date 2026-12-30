@@ -37,6 +37,7 @@ REDIRECT_PATHS = ("/url", "/amp", "/redirect", "/l.php", "/link")
 SHORTENERS = {
     "bit.ly", "tinyurl.com", "clck.ru", "is.gd", "cutt.ly", "goo.su", "t.co", "rb.gy",
     "shorturl.at", "vk.cc", "u.to", "ow.ly", "bstnd.in", "tiny.cc", "s.id", "v.gd",
+    "encurtador.net", "encurtador.com.br", "shorturl.asia", "tinyurl.is", "rebrand.ly", "t.ly", "bit.do",
 }
 TELEGRAM_HOSTS = {"t.me", "telegram.me", "telegram.dog"}
 SHARED_HOSTS = SHORTENERS | TELEGRAM_HOSTS | UNSAFE_SUBHOSTS

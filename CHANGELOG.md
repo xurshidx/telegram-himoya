@@ -1,4 +1,7 @@
 # CHANGELOG
+## 1.6.0 (2026-12-30)
+- Admin savoli tushunarli yozildi, javobdan keyin natija ko'rinadi
+- Yana 7 ta qisqa havola xizmati taniladi
 ## 1.5.0 (2026-12-30)
 - Kod ochiq qilindi, havolasi /ishonch javobida
 ## 1.4.1 (2026-12-30)

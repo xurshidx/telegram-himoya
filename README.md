@@ -1,4 +1,4 @@
-# Telegram himoya boti v1.5.0
+# Telegram himoya boti v1.6.0
 
 Soxta havola, APK va "Mama" kabi soxta nomlardan bepul himoya. Qoidalar: `docs/REJA.md`.
 
